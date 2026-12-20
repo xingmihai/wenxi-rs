@@ -28,12 +28,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
       - name: Install Android NDK and build tools
         run: |
-          sdkmanager --install "ndk;27.2.12479018" "platforms;android-33" "build-tools;34.0.0"
-          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          SDKMGR="$(ls -d "$SDK"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)"
+          yes | "$SDKMGR" --licenses >/dev/null || true
+          "$SDKMGR" --install "ndk;27.2.12479018" "platforms;android-33" "build-tools;34.0.0"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$SDK/ndk/27.2.12479018" >> "$GITHUB_ENV"
       - name: Build APK
         run: bash android/build-apk.sh target/wenxi-android.apk
       - name: Upload APK
