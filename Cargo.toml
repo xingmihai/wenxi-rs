@@ -18,6 +18,7 @@ members = [
   "crates/wenxi-provider-tianyi",
   "crates/wenxi-provider-storage",
   "crates/wenxi-provider-misc",
+  "crates/wenxi-ffi",
 ]
 
 [workspace.package]
