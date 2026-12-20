@@ -1,0 +1,88 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/wenxi-core",
+  "crates/wenxi-http",
+  "crates/wenxi-providers",
+  "crates/wenxi-search",
+  "crates/wenxi-transfer",
+  "crates/wenxi-lan",
+  "crates/wenxi-playback",
+  "crates/wenxi-app",
+  "crates/wenxi-cli",
+  "crates/wenxi-gui",
+  "crates/wenxi-android",
+  "crates/wenxi-provider-quark",
+  "crates/wenxi-provider-baidu",
+  "crates/wenxi-provider-aliyun",
+  "crates/wenxi-provider-tianyi",
+  "crates/wenxi-provider-storage",
+  "crates/wenxi-provider-misc",
+]
+
+[workspace.package]
+version = "2.4.5"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/z7786/wenxi"
+rust-version = "1.75"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_urlencoded = "0.7"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt", "io"] }
+futures = "0.3"
+bytes = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream", "multipart", "cookies", "gzip", "brotli", "deflate"] }
+regex = "1"
+fancy-regex = "0.14"
+url = "2"
+percent-encoding = "2"
+uuid = { version = "1", features = ["v4"] }
+sha2 = "0.10"
+md-5 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+rand = "0.8"
+chrono = "0.4"
+async-trait = "0.1"
+encoding_rs = "0.8"
+pinyin = "0.10"
+aes = "0.8"
+cbc = "0.1"
+rsa = "0.9"
+clap = { version = "4", features = ["derive"] }
+axum = "0.7"
+tokio-tungstenite = "0.24"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1"
+mime_guess = "2"
+cookie = "0.18"
+futures-util = "0.3"
+libc = "0.2"
+librqbit = { version = "9.1", default-features = false, features = ["rust-tls"] }
+aes-gcm = "0.10"
+pbkdf2 = "0.12"
+sha1 = "0.10"
+httpdate = "1"
+hmac = "0.12"
+
+wenxi-core = { path = "crates/wenxi-core" }
+wenxi-http = { path = "crates/wenxi-http" }
+wenxi-providers = { path = "crates/wenxi-providers" }
+wenxi-search = { path = "crates/wenxi-search" }
+wenxi-transfer = { path = "crates/wenxi-transfer" }
+wenxi-lan = { path = "crates/wenxi-lan" }
+wenxi-playback = { path = "crates/wenxi-playback" }
+wenxi-app = { path = "crates/wenxi-app" }
+wenxi-gui = { path = "crates/wenxi-gui" }
+wenxi-provider-quark = { path = "crates/wenxi-provider-quark" }
+wenxi-provider-baidu = { path = "crates/wenxi-provider-baidu" }
+wenxi-provider-aliyun = { path = "crates/wenxi-provider-aliyun" }
+wenxi-provider-tianyi = { path = "crates/wenxi-provider-tianyi" }
+wenxi-provider-storage = { path = "crates/wenxi-provider-storage" }
+wenxi-provider-misc = { path = "crates/wenxi-provider-misc" }

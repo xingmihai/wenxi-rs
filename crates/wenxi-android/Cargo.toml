@@ -1,0 +1,28 @@
+[package]
+name = "wenxi-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "文析助手 Android 原生外壳（Rust cdylib，eframe/egui NativeActivity）"
+
+[lib]
+name = "wenxi_android"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wenxi-gui.workspace = true
+wenxi-core.workspace = true
+wenxi-app.workspace = true
+wenxi-http.workspace = true
+wenxi-transfer.workspace = true
+wenxi-search.workspace = true
+wenxi-lan.workspace = true
+wenxi-playback.workspace = true
+wenxi-providers.workspace = true
+tokio.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts", "android-native-activity"] }
+winit = { version = "0.30", default-features = false, features = ["android-native-activity"] }
+android_logger = "0.14"
+log = "0.4"

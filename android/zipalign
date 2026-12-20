@@ -1,0 +1,4 @@
+#!/bin/sh
+# 在 aarch64 主机上用 qemu 运行 x86_64 的 zipalign。
+TOOL="${ZIPALIGN_REAL:-$(ls -d /opt/android-sdk/build-tools/* | sort -V | tail -1)/zipalign}"
+exec /usr/bin/qemu-x86_64-static -L /opt/x86-runtime "$TOOL" "$@"

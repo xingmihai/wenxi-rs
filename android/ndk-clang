@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Android 目标的 clang 包装器。
+
+主机是 aarch64 Linux，NDK 只提供 x86_64 的 clang：
+- 普通 C/C++ 编译：用 qemu-x86_64 运行 NDK clang（clang 18 默认在进程内跑
+  cc1，不需要再 exec x86_64 子进程）。
+- 汇编（.S/.s）：clang 会另起 `clang -cc1as` 子进程，qemu 下无法 exec；
+  改为交给主机的 aarch64-linux-gnu-gcc 预处理并汇编（同样是 aarch64 目标）。
+"""
+import os
+import sys
+
+NDK = os.environ.get("ANDROID_NDK_HOME") or os.environ.get("NDK_HOME") or "/opt/android-ndk-r27c"
+TOOLCHAIN = os.path.join(NDK, "toolchains/llvm/prebuilt/linux-x86_64/bin")
+QEMU = "/usr/bin/qemu-x86_64-static"
+QEMU_LD = "/opt/x86-runtime"
+
+
+def is_asm(args):
+    for arg in args:
+        if arg.endswith(".S") or arg.endswith(".s"):
+            return True
+    return False
+
+
+def main():
+    args = sys.argv[1:]
+    if is_asm(args):
+        filtered = []
+        skip_next = False
+        for arg in args:
+            if skip_next:
+                skip_next = False
+                continue
+            if arg.startswith("--target="):
+                continue
+            if arg == "-target":
+                skip_next = True
+                continue
+            if arg.startswith("-ffile-prefix-map=") or arg.startswith("-fembed-bitcode"):
+                continue
+            filtered.append(arg)
+        filtered += ["-D__ANDROID__", "-D__ANDROID_API__=24"]
+        os.execvp("aarch64-linux-gnu-gcc", ["aarch64-linux-gnu-gcc"] + filtered)
+    tool = os.path.join(TOOLCHAIN, "clang")
+    os.execvp(QEMU, [QEMU, "-L", QEMU_LD, tool] + args)
+
+
+if __name__ == "__main__":
+    main()

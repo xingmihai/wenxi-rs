@@ -1,0 +1,4 @@
+#!/bin/sh
+NDK="${ANDROID_NDK_HOME:-${NDK_HOME:-/opt/android-ndk-r27c}}"
+TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+exec /usr/bin/qemu-x86_64-static -L /opt/x86-runtime "$TOOLCHAIN/clang++" "$@"

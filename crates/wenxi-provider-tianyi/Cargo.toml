@@ -1,0 +1,32 @@
+[package]
+name = "wenxi-provider-tianyi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+regex.workspace = true
+fancy-regex.workspace = true
+url.workspace = true
+percent-encoding.workspace = true
+sha2.workspace = true
+md-5.workspace = true
+hex.workspace = true
+base64.workspace = true
+rand.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+aes.workspace = true
+cbc.workspace = true
+rsa.workspace = true
+hmac.workspace = true
+futures.workspace = true
+bytes.workspace = true
+tokio.workspace = true
+async-trait.workspace = true
+wenxi-core.workspace = true
+wenxi-http.workspace = true
+tracing.workspace = true
